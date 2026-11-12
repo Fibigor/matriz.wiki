@@ -22,7 +22,7 @@ A Matriz é uma demonstração académica de gestão de projetos e tarefas. Perm
 ## Fontes de verdade
 
 
-A Wiki apresenta uma visão geral. Os requisitos atuais estão em `[docs/requirements.md](https://github.com/Fibigor/matriz/blob/main/docs/requirements.md)`, as regras e limitações em `[docs/constraints.md](https://github.com/Fibigor/matriz/blob/main/docs/constraints.md)` e os critérios de aceitação em `[docs/user-stories.md](https://github.com/Fibigor/matriz/blob/main/docs/user-stories.md)`. O contrato da API está em `openapi.yaml`.
+A Wiki apresenta uma visão geral. Os requisitos atuais estão em [docs/requirements.md](https://github.com/Fibigor/matriz/blob/main/docs/requirements.md), as regras e limitações em [docs/constraints.md](https://github.com/Fibigor/matriz/blob/main/docs/constraints.md) e os critérios de aceitação em [docs/user-stories.md](https://github.com/Fibigor/matriz/blob/main/docs/user-stories.md). O contrato da API está em `openapi.yaml`.
 
 
 As secções históricas documentam a evolução do projeto e não substituem a especificação em vigor.
