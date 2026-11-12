@@ -46,6 +46,8 @@ Esta escolha mantém a operação simples sem eliminar as fronteiras entre ident
 
 O diagrama representa componentes lógicos da mesma aplicação, não microserviços.
 
+<img width="2166" height="339" alt="Captura de ecrã 2026-11-12 203851" src="https://github.com/user-attachments/assets/3f0d4623-be25-4e46-9050-b29f41414753" />
+
 
 ## Stack e organização
 
