@@ -1,5 +1,3 @@
-# Funcionalidades e permissões
-
 A Matriz organiza trabalho em projetos com participantes, tarefas, responsáveis, comentários, anexos e relações. As permissões são relativas a cada projeto, não cargos globais.
 
 ## Contas, projetos e participantes
