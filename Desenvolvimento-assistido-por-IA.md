@@ -1,5 +1,3 @@
-# Desenvolvimento assistido por IA
-
 A Matriz utiliza ferramentas de IA como apoio à engenharia, desde análise e arquitetura até implementação e revisão. As decisões e aprovações continuam humanas.
 
 **Desenvolvimento assistido por IA não significa que a aplicação tenha funcionalidades de IA.** O âmbito atual não inclui chatbot, geração automática de tarefas ou decisões autónomas sobre projetos.
