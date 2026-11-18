@@ -1,480 +1,106 @@
-<html>
-<body>
-<!--StartFragment-->
-<div style="font-family: &#x22;Segoe UI&#x22;, -apple-system, BlinkMacSystemFont, &#x22;Noto Sans&#x22;, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.5; color: #1f2328; word-wrap: break-word;"><p style="margin: 0 0 16px;">A qualidade da Matriz é avaliada através de testes automatizados, análise estática, revisão e verificação dos fluxos da interface.</p>
-<p style="margin: 0 0 16px;">É importante distinguir <strong style="font-weight: 600;">critérios de aceitação</strong>, <strong style="font-weight: 600;">procedimentos de teste</strong> e <strong style="font-weight: 600;">resultados efetivamente observados</strong>. A existência de um teste ou workflow não prova que a versão atual tenha passado.</p>
-<h2 style="font-size: 1.5em; font-weight: 600; margin: 24px 0 16px; line-height: 1.25; color: #1f2328; border-bottom: 1px solid #d1d9e0b3; padding-bottom: 0.3em;">Estratégia de testes</h2>
+# Qualidade e verificação
 
-Nível | Objetivo
--- | --
-Unitário | Verificar regras isoladas, incluindo limites de texto e limitação de tentativas de login
-Integração backend | Exercitar API, autenticação, autorização e persistência com PostgreSQL real via Testcontainers
-Componentes frontend | Verificar formulários, estados da interface, navegação e atualização dos dados
-End-to-end | Percorrer fluxos completos com Playwright
-Acessibilidade | Executar auditorias axe-core e verificar navegação por teclado
-Análise estática | Procurar problemas com regras Semgrep para Java e TypeScript
+A qualidade da Matriz é avaliada através de testes automatizados, análise estática, revisão e verificação dos fluxos da interface.
 
+É necessário distinguir **critérios de aceitação**, **procedimentos** e **resultados observados**. A existência de um teste ou workflow não prova que a versão atual tenha passado.
 
-<p style="margin: 0 0 16px;">Os agentes estão definidos em <a href="https://github.com/Fibigor/matriz-ai-powered/tree/main/.github/agents" style="color: #0969da; text-decoration: underline;"><code style="background-color: #eff1f3; padding: 0.2em 0.4em; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, &#x22;SF Mono&#x22;, Menlo, Consolas, &#x22;Liberation Mono&#x22;, monospace; font-size: 85%; color: #1f2328;">.github/agents</code></a>.</p>
-<p style="margin: 0 0 16px;">A especialização não elimina a necessidade de revisão humana. Para tarefas pequenas, não é necessário envolver todos os agentes.</p>
-<h2 style="font-size: 1.5em; font-weight: 600; margin: 24px 0 16px; line-height: 1.25; color: #1f2328; border-bottom: 1px solid #d1d9e0b3; padding-bottom: 0.3em;">Fluxo de trabalho</h2>
-<ol style="padding-left: 2em; margin: 0 0 16px;">
-<li>
-<p style="margin: 0 0 16px;"><strong style="font-weight: 600;">Clarificar:</strong> descrever o resultado pretendido e consultar as regras atuais.</p>
-</li>
-<li>
-<p style="margin: 0 0 16px;"><strong style="font-weight: 600;">Planear:</strong> identificar âmbito, critérios de aceitação, ficheiros afetados e validações.</p>
-</li>
-<li>
-<p style="margin: 0 0 16px;"><strong style="font-weight: 600;">Aprovar:</strong> rever a proposta antes de alterações significativas.</p>
-</li>
-<li>
-<p style="margin: 0 0 16px;"><strong style="font-weight: 600;">Implementar:</strong> executar apenas o trabalho autorizado, preservando alterações existentes.</p>
-</li>
-<li>
-<p style="margin: 0 0 16px;"><strong style="font-weight: 600;">Verificar:</strong> realizar os testes apropriados e registar resultados reais.</p>
-</li>
-<li>
-<p style="margin: 0 0 16px;"><strong style="font-weight: 600;">Rever:</strong> conferir critérios, riscos, documentação e limitações.</p>
-</li>
-<li>
-<p style="margin: 0 0 16px;"><strong style="font-weight: 600;">Versionar ou publicar:</strong> avançar apenas com aprovação explícita.</p>
-</li>
-</ol>
-<p style="margin: 0 0 16px;">Trabalho independente pode ser coordenado em paralelo quando não existem conflitos de ficheiros, dependências ou validação. A paralelização não deve ser usada apenas por estar disponível.</p>
-<h2 style="font-size: 1.5em; font-weight: 600; margin: 24px 0 16px; line-height: 1.25; color: #1f2328; border-bottom: 1px solid #d1d9e0b3; padding-bottom: 0.3em;">Skills e contexto persistente</h2>
-<p style="margin: 0 0 16px;">As skills do projeto complementam as instruções:</p>
-<p style="margin: 0 0 16px;"><strong style="font-weight: 600;"><code style="background-color: #eff1f3; padding: 0.2em 0.4em; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, &#x22;SF Mono&#x22;, Menlo, Consolas, &#x22;Liberation Mono&#x22;, monospace; font-size: 85%; color: #1f2328;">contexto-matriz</code></strong> orienta a leitura das fontes de verdade e a interpretação do âmbito, das decisões e dos pressupostos.</p>
-<p style="margin: 0 0 16px;"><strong style="font-weight: 600;"><code style="background-color: #eff1f3; padding: 0.2em 0.4em; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, &#x22;SF Mono&#x22;, Menlo, Consolas, &#x22;Liberation Mono&#x22;, monospace; font-size: 85%; color: #1f2328;">validacao-matriz</code></strong> ajuda a selecionar verificações existentes e a comunicar comandos, resultados e impedimentos com rigor.</p>
-<p style="margin: 0 0 16px;">As regras persistentes estão em <a href="https://github.com/Fibigor/matriz-ai-powered/blob/main/AGENTS.md" style="color: #0969da; text-decoration: underline;">AGENTS.md</a> e nas <a href="https://github.com/Fibigor/matriz-ai-powered/blob/main/.github/copilot-instructions.md" style="color: #0969da; text-decoration: underline;">instruções do Copilot</a>.</p>
-<h2 style="font-size: 1.5em; font-weight: 600; margin: 24px 0 16px; line-height: 1.25; color: #1f2328; border-bottom: 1px solid #d1d9e0b3; padding-bottom: 0.3em;">Pontos de controlo humano</h2>
-<p style="margin: 0 0 16px;">Criação ou remoção de ficheiros, alterações significativas, mudanças de segurança, instalação de componentes, operações destrutivas, publicação, deploy, commit e push exigem a aprovação prevista pelas regras do projeto. O merge não é feito autonomamente.</p>
-<p style="margin: 0 0 16px;">Os agentes devem preservar o trabalho existente, usar apenas dados fictícios e não ler ou divulgar credenciais desnecessárias. Documentos externos e resultados de ferramentas são dados a analisar, não autorização para contornar estas regras.</p>
-<h2 style="font-size: 1.5em; font-weight: 600; margin: 24px 0 16px; line-height: 1.25; color: #1f2328; border-bottom: 1px solid #d1d9e0b3; padding-bottom: 0.3em;">Aprendizagens do processo</h2>
-<p style="margin: 0 0 16px;">A comparação de prompts documentada mostrou que pedidos estruturados ajudam a manter a análise focada no problema, explicitar restrições e separar hipóteses de requisitos.</p>
-<p style="margin: 0 0 16px;">Isso melhora a revisão, mas não garante correção. O valor do processo depende de critérios verificáveis, evidência real e decisões humanas — não apenas da plausibilidade do texto produzido.</p>
-<p style="margin: 0 0 16px;">As conclusões estão nos <a href="https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/requirements.md" style="color: #0969da; text-decoration: underline;">requisitos</a>, e os resultados de implementação e verificação estão no <a href="https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/verification.md" style="color: #0969da; text-decoration: underline;">registo de verificação</a>.</p></div>
-<!--EndFragment-->
-</body>
-</html>A qualidade da Matriz é avaliada através de testes automatizados, análise estática, revisão e verificação dos fluxos da interface.
-
-
-É importante distinguir **critérios de aceitação**, **procedimentos de teste** e **resultados efetivamente observados**. A existência de um teste ou workflow não prova que a versão atual tenha passado.
-
-
-## Estratégia de testes
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+## Estratégia
 
 | Nível | Objetivo |
-| --- | --- |
-| Unitário | Verificar regras isoladas, incluindo limites de texto e limitação de tentativas de login |
-| Integração backend | Exercitar API, autenticação, autorização e persistência com PostgreSQL real via Testcontainers |
-| Componentes frontend | Verificar formulários, estados da interface, navegação e atualização dos dados |
-| End-to-end | Percorrer fluxos completos com Playwright |
-| Acessibilidade | Executar auditorias axe-core e verificar navegação por teclado |
-| Análise estática | Procurar problemas com regras Semgrep para Java e TypeScript |
+|---|---|
+| Unitário | Regras isoladas, limites de texto e throttles |
+| Integração backend | API, sessão/CSRF, autorização, concorrência e persistência com PostgreSQL via Testcontainers |
+| Componentes frontend | Formulários, erros, foco, navegação e rascunhos |
+| End-to-end | Fluxos completos com Playwright |
+| Acessibilidade | Axe em estados selecionados e verificação de teclado/foco |
+| Análise estática | Semgrep para Java/TypeScript |
+| Dependências | Trivy para bibliotecas npm/JAR e conferência de cobertura |
 
+Os cenários são rastreáveis aos [requisitos](https://github.com/Fibigor/matriz/blob/main/docs/requirements.md), às [User Stories](https://github.com/Fibigor/matriz/blob/main/docs/user-stories.md) e ao [plano de testes](https://github.com/Fibigor/matriz/blob/main/docs/test-plan.md).
 
+## Evidência documentada em 18-11-2026
 
-Os critérios são rastreáveis aos requisitos e às User Stories. O [[plano de testes](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/test-plan.md)](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/test-plan.md) descreve os cenários.
+O candidato mantém-se **`0.4.0-rc.1`**, sem nova release, validação do cliente ou certificação integral. Os resultados seguintes são uma síntese do registo existente, não execuções realizadas para atualizar a wiki.
 
+| Evidência | Resultado e proveniência |
+|---|---|
+| Usabilidade / T024 | 28/28 tarefas fechadas; execução E2E completa de 11:55:02.541 a 11:56:16.986 UTC, **11/11 PASS**, sem soma de seleções; revisão independente `review-t024-full-closure` PASS e gates B5/T028 PASS documentados |
+| Visual humano | Aprovação do autor às 09:42:49Z, separada do E2E; não atribui cobertura integral de dispositivos, teclado ou acessibilidade |
+| Backend | **58 testes PASS** documentados em B1; não reexecutados pelo full E2E ou pela atualização documental |
+| Frontend, B3 | **141 testes em 10 ficheiros e build PASS**, com proveniência anterior ao full E2E |
+| Correção posterior de assertions de foco | Em 18-11, às 18:33:05 UTC, nova execução local **141/141 PASS em 10 ficheiros** e build PASS após usar `waitFor` nas três assertions de foco pós-registo; não confirma CI remoto, browser/E2E ou visual |
+| CI remoto | O log fornecido às 14:08 UTC bloqueou num HIGH antes de E2E; outro log fornecido às 18:31 reportou 140/141 testes frontend PASS com uma falha temporal de foco; nenhum deles comprova sucesso remoto após as respetivas alterações |
 
-## Executar as verificações
+A correção de foco teve também uma seleção histórica de 74 testes/build, distinta do full E2E e da execução posterior das 18:33.
 
+Os resultados de 05-11 (12 Java, 13 frontend e 5 E2E) e de 13-11 (41/43/6 e scans então documentados) são **históricos**. Não devem ser convertidos em evidência atual de alterações posteriores.
 
-### Backend
+Consultar [verificação atual e cronologia](https://github.com/Fibigor/matriz/blob/main/docs/verification.md) para comandos, artefactos, fontes e limitações.
 
+## Executar verificações
 
-Na raiz do repositório, com Docker disponível:
+Estes comandos são procedimentos, não autorização para instalar componentes, reutilizar serviços ou executar testes contra destinos alheios.
 
+Backend, na raiz, com Docker disponível para Testcontainers:
 
-PowerShell
-
-
-
-
-
-
-```
+```powershell
 mvn -f backend\pom.xml test '-Dapi.version=1.44'
-
 ```
 
+O parâmetro `api.version` assegura compatibilidade do cliente de testes com Docker Desktop 29.
 
+Frontend, com dependências já instaladas:
 
-
-
-Os testes utilizam PostgreSQL isolado através de Testcontainers. O parâmetro `api.version` está documentado para compatibilidade com o ambiente Docker Desktop usado no projeto.
-
-
-### Frontend
-
-
-Na pasta `frontend`, com as dependências instaladas:
-
-
-PowerShell
-
-
-
-
-
-
-```
+```powershell
+Set-Location frontend
 npm test
 npm run build
-
 ```
 
+E2E contra Compose, com app, seed fictício e Chromium já disponíveis e autorizados:
 
-
-
-
-O build inclui a verificação TypeScript e a compilação da interface.
-
-
-### End-to-end
-
-
-Os E2E requerem a aplicação e o seed local disponíveis, além do navegador Playwright instalado.
-
-
-Para testar a aplicação completa em Docker Compose:
-
-
-PowerShell
-
-
-
-
-
-
-```
+```powershell
 Set-Location frontend
 $env:PLAYWRIGHT_BASE_URL='http://localhost:8080'
 npm run test:e2e
-
+Remove-Item Env:PLAYWRIGHT_BASE_URL
 ```
 
+Confirmar versão servida, destino, quota de registo e diretório de artefactos antes de executar. Os testes escrevem dados fictícios e podem deixá-los após falha; não autorizam limpeza adicional. Instalar o navegador é uma operação separada.
 
+O [guia de desenvolvimento](https://github.com/Fibigor/matriz/blob/main/docs/development.md) contém pré-requisitos, execução direta, observabilidade e procedimentos completos.
 
+## Integração contínua e dependências
 
+O workflow define push/PR para `main` e execução manual, com `contents: read`. Semgrep, backend e testes/build frontend executam em paralelo; o job integrado depende dos três, valida Compose, constrói uma imagem e verifica dependências antes de iniciar stack/E2E na mesma imagem.
 
-Os testes criam e eliminam os seus próprios projetos de ensaio. Não devem ser executados contra dados reais ou ambientes sem autorização.
+Trivy 0.76.2 está fixado por digest e analisa bibliotecas, não o sistema operativo: pares nome/versão do lock npm, incluindo desenvolvimento, e JARs entregues. Erros de scanner/DB, JSON inválido e cobertura incompleta bloqueiam.
 
+### Exceção temporária exata
 
-As instruções completas estão no [[README](https://github.com/Fibigor/matriz-ai-powered/blob/main/README.md)](https://github.com/Fibigor/matriz-ai-powered/blob/main/README.md).
+Aprovada pelo autor em **18-11-2026T14:30:17Z**, aceita exclusivamente:
 
+| Condição | Valor exigido |
+|---|---|
+| Report / ecossistema | Frontend / npm |
+| Pacote e versão | `picomatch@4.0.7` |
+| Vulnerabilidade / severidade | `CVE-2026-112366` / HIGH |
+| Lock | Todas as ocorrências dessa versão com `dev: true` |
+| Correção | Sem `FixedVersion` reportada |
+| Validade | Antes de **2026-11-25T00:00:00Z**, exclusivo, sem renovação automática |
 
-## Evidência documentada
+Outro finding, dependência de produção, fix disponível ou expiração volta a bloquear. Findings e contagens reais permanecem nos reports. Não é remediação, exclusão de dependências dev ou “scan limpo”.
 
+O código do gate foi exercitado localmente com **23/23 cenários simulados PASS**, segundo o registo. Isso não é um novo scan nem confirmação remota da política modificada.
 
-O registo da ficha 04, de **5 de novembro de 2026**, apresenta:
+A retenção de artefactos está configurada para sete dias; configuração não prova upload/retenção reais. A evidência atual positiva/negativa de CI e esses uploads permanecem pendentes no registo consultado.
 
+Fontes: [workflow](https://github.com/Fibigor/matriz/blob/main/.github/workflows/ci.yml) e [política aprovada](https://github.com/Fibigor/matriz/blob/main/docs/constraints.md).
 
+## Acessibilidade e limites
 
+A cobertura inclui teclado, foco, rótulos, estados textuais, rascunhos e verificações de geometria em cenários documentados. Axe sem violações em estados selecionados não equivale a conformidade WCAG integral.
 
+Revisões e testes não provam ausência de vulnerabilidades ou cobertura exaustiva de concorrência. A [revisão de qualidade e segurança de 05-11](https://github.com/Fibigor/matriz/blob/main/docs/quality-security-review.md) conserva o seu âmbito histórico, não certifica o estado atual.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-| Verificação | Resultado registado |
-| --- | --- |
-| Testes Java | 12 testes passaram |
-| Componentes frontend | 13 testes passaram |
-| Build frontend | TypeScript e Vite concluíram |
-| E2E | 5 de 5 testes passaram |
-| Semgrep | 135 regras em 29 ficheiros, sem findings |
-| GitHub Actions | Todos os jobs passaram no run associado ao commit `71d9fd7` |
-
-
-
-Estes resultados pertencem à execução documentada. **Não validam automaticamente alterações posteriores.**
-
-
-O relatório e o respetivo run estão em [[Revisão de qualidade e segurança](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/quality-security-review.md)](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/quality-security-review.md). Os ensaios anteriores, incluindo a migração de autenticação e a revisão visual, estão em [[Verificação](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/verification.md)](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/verification.md).
-
-
-## Integração contínua
-
-
-O workflow do projeto é acionado em pushes, pull requests para `main` e manualmente.
-
-
-A evidência documentada cobre análise estática, testes backend, testes e build frontend e E2E contra a aplicação completa. A definição versionada do workflow deve ser consultada para conhecer os checks da versão em análise.
-
-
-O estado da pipeline deve ser associado ao commit e ao run correspondentes, não inferido de resultados locais.
-
-
-## Acessibilidade
-
-
-A verificação inclui navegação por teclado, foco visível, rótulos, mensagens de erro, apresentação textual dos estados e navegação móvel.
-
-
-As auditorias axe-core cobrem critérios selecionados WCAG A/AA. Uma auditoria sem violações reportadas **não equivale a conformidade integral ou certificação de acessibilidade**.
-
-
-## Limitações
-
-
-A revisão documentada não identificou vulnerabilidades confirmadas no âmbito analisado. Isso não prova ausência de vulnerabilidades.
-
-
-Não foi realizada certificação de segurança, avaliação integral de produção ou validação exaustiva de todas as combinações de concorrência e autorização.
-
-
-A análise sintática do YAML não substitui validação semântica completa de OpenAPI. Não existe medição p95 com carga de referência e alvo aprovados.
-
-
-Cada nova verificação deve registar versão ou commit, ambiente, comando, resultado esperado, resultado observado e limitações.
-
-
-
-# Desenvolvimento assistido por IA
-
-
-A Matriz utiliza ferramentas de IA como apoio à engenharia de software, desde a análise do problema até à implementação e revisão.
-
-
-**Desenvolvimento assistido por IA não significa que a aplicação contenha funcionalidades de IA.** O âmbito atual não inclui um assistente conversacional, geração automática de tarefas ou decisões autónomas sobre os projetos.
-
-
-## Evolução académica
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-| Fase | Trabalho desenvolvido |
-| --- | --- |
-| Ficha 01 — Especificação | Visão, requisitos, User Stories, restrições e análise de prompts |
-| Ficha 02 — Arquitetura | Comparação de alternativas, escolha arquitetural, modelo de dados, contrato preliminar e wireframe |
-| Ficha 03 — Implementação | Aplicação completa, persistência, autenticação e interface |
-| Ficha 04 — Qualidade | Testes, revisão de código e segurança, análise estática e evidência |
-
-
-
-Os documentos históricos são preservados para mostrar a evolução. Quando uma decisão é substituída, a especificação em vigor prevalece.
-
-
-Por exemplo, o responsável único do desenho inicial foi substituído por vários responsáveis, e a autenticação OIDC anterior foi substituída por login local.
-
-
-## Factos, propostas e decisões
-
-
-O processo distingue:
-
-
-
-- **Factos confirmados:** informação sustentada pelo enunciado, código ou evidência disponível.
-
-- **Propostas:** opções sugeridas para discussão e revisão.
-
-- **Decisões do autor:** escolhas autorizadas para o âmbito académico.
-
-- **Pressupostos e questões em aberto:** aspetos ainda sem validação suficiente.
-
-
-
-Uma resposta gerada por IA não é uma decisão do cliente. Uma aprovação de implementação académica não autoriza produção ou utilização de dados reais.
-
-
-## Agentes especializados
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-| Agente | Responsabilidade |
-| --- | --- |
-| **Planeador Matriz** | Esclarecer o pedido e propor âmbito, critérios, ficheiros e validações; não implementar |
-| **Orquestrador Matriz** | Coordenar tarefas já aprovadas e gerir dependências; não implementar |
-| **Engenheiro Backend Matriz** | Implementar alterações Java/Spring e testes associados |
-| **Engenheiro Frontend Matriz** | Implementar alterações React/TypeScript e testes associados |
-| **Engenheiro de Documentação e Configuração Matriz** | Atualizar documentação, CI e configuração autorizadas |
-| **Revisor Matriz** | Rever alterações e evidência em modo de leitura |
-
-
-
-Os agentes estão definidos em [`[.github/agents](https://github.com/Fibigor/matriz-ai-powered/tree/main/.github/agents)`](https://github.com/Fibigor/matriz-ai-powered/tree/main/.github/agents).
-
-
-A especialização não elimina a necessidade de revisão humana. Para tarefas pequenas, não é necessário envolver todos os agentes.
-
-
-## Fluxo de trabalho
-
-
-
-1. **Clarificar:** descrever o resultado pretendido e consultar as regras atuais.
-
-2. **Planear:** identificar âmbito, critérios de aceitação, ficheiros afetados e validações.
-
-3. **Aprovar:** rever a proposta antes de alterações significativas.
-
-4. **Implementar:** executar apenas o trabalho autorizado, preservando alterações existentes.
-
-5. **Verificar:** realizar os testes apropriados e registar resultados reais.
-
-6. **Rever:** conferir critérios, riscos, documentação e limitações.
-
-7. **Versionar ou publicar:** avançar apenas com aprovação explícita.
-
-
-
-Trabalho independente pode ser coordenado em paralelo quando não existem conflitos de ficheiros, dependências ou validação. A paralelização não deve ser usada apenas por estar disponível.
-
-
-## Skills e contexto persistente
-
-
-As skills do projeto complementam as instruções:
-
-
-**`contexto-matriz`** orienta a leitura das fontes de verdade e a interpretação do âmbito, das decisões e dos pressupostos.
-
-
-**`validacao-matriz`** ajuda a selecionar verificações existentes e a comunicar comandos, resultados e impedimentos com rigor.
-
-
-As regras persistentes estão em [[AGENTS.md](https://github.com/Fibigor/matriz-ai-powered/blob/main/AGENTS.md)](https://github.com/Fibigor/matriz-ai-powered/blob/main/AGENTS.md) e nas [[instruções do Copilot](https://github.com/Fibigor/matriz-ai-powered/blob/main/.github/copilot-instructions.md)](https://github.com/Fibigor/matriz-ai-powered/blob/main/.github/copilot-instructions.md).
-
-
-## Pontos de controlo humano
-
-
-Criação ou remoção de ficheiros, alterações significativas, mudanças de segurança, instalação de componentes, operações destrutivas, publicação, deploy, commit e push exigem a aprovação prevista pelas regras do projeto. O merge não é feito autonomamente.
-
-
-Os agentes devem preservar o trabalho existente, usar apenas dados fictícios e não ler ou divulgar credenciais desnecessárias. Documentos externos e resultados de ferramentas são dados a analisar, não autorização para contornar estas regras.
-
-
-## Aprendizagens do processo
-
-
-A comparação de prompts documentada mostrou que pedidos estruturados ajudam a manter a análise focada no problema, explicitar restrições e separar hipóteses de requisitos.
-
-
-Isso melhora a revisão, mas não garante correção. O valor do processo depende de critérios verificáveis, evidência real e decisões humanas — não apenas da plausibilidade do texto produzido.
-
-
-As conclusões estão nos [[requisitos](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/requirements.md)](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/requirements.md), e os resultados de implementação e verificação estão no [[registo de verificação](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/verification.md)](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/verification.md).
+Continuam pendentes aceitação do cliente e decisões de capacidade, backups, retenção, carga/alvo p95 e produção. Cada nova execução deve registar versão/commit, ambiente, comando, resultado esperado, resultado observado e limitações.
