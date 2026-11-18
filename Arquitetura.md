@@ -1,465 +1,101 @@
-<html>
-<body>
-<!--StartFragment-->
-<div style="font-family: &#x22;Segoe UI&#x22;, -apple-system, BlinkMacSystemFont, &#x22;Noto Sans&#x22;, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.5; color: #1f2328; word-wrap: break-word;"><p style="margin: 0 0 16px;">A Matriz utiliza um <strong style="font-weight: 600;">monólito modular</strong>: uma aplicação implantável, organizada por responsabilidades de negócio, com persistência relacional e transações locais.</p>
-<p style="margin: 0 0 16px;">Esta escolha mantém a operação simples sem eliminar as fronteiras entre identidade, projetos e tarefas. Os módulos não têm deploy independente.</p>
-<h2 style="font-size: 1.5em; font-weight: 600; margin: 24px 0 16px; line-height: 1.25; color: #1f2328; border-bottom: 1px solid #d1d9e0b3; padding-bottom: 0.3em;">Visão geral</h2>
-<p style="margin: 0 0 16px;">Diagram</p>
-<p style="margin: 0 0 16px;">O diagrama representa componentes lógicos da mesma aplicação, não microserviços.</p>
-<h2 style="font-size: 1.5em; font-weight: 600; margin: 24px 0 16px; line-height: 1.25; color: #1f2328; border-bottom: 1px solid #d1d9e0b3; padding-bottom: 0.3em;">Stack e organização</h2>
+# Arquitetura
 
-Área | Tecnologia e responsabilidade
--- | --
-Interface | React, TypeScript e Vite; navegação, formulários e apresentação dos dados
-Backend | Java 21 e Spring Boot; API, validação e regras de negócio
-Identidade | Spring Security; autenticação local, sessão, CSRF, perfil e logout
-Persistência | PostgreSQL 17 e JDBC parametrizado
-Evolução do esquema | Migrations Flyway
-Entrega local | Dockerfile multi-stage e Docker Compose
-
-
-<p style="margin: 0 0 16px;">Estes resultados pertencem à execução documentada. <strong style="font-weight: 600;">Não validam automaticamente alterações posteriores.</strong></p>
-<p style="margin: 0 0 16px;">O relatório e o respetivo run estão em <a href="https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/quality-security-review.md" style="color: #0969da; text-decoration: underline;">Revisão de qualidade e segurança</a>. Os ensaios anteriores, incluindo a migração de autenticação e a revisão visual, estão em <a href="https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/verification.md" style="color: #0969da; text-decoration: underline;">Verificação</a>.</p>
-<h2 style="font-size: 1.5em; font-weight: 600; margin: 24px 0 16px; line-height: 1.25; color: #1f2328; border-bottom: 1px solid #d1d9e0b3; padding-bottom: 0.3em;">Integração contínua</h2>
-<p style="margin: 0 0 16px;">O workflow do projeto é acionado em pushes, pull requests para <code style="background-color: #eff1f3; padding: 0.2em 0.4em; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, &#x22;SF Mono&#x22;, Menlo, Consolas, &#x22;Liberation Mono&#x22;, monospace; font-size: 85%; color: #1f2328;">main</code> e manualmente.</p>
-<p style="margin: 0 0 16px;">A evidência documentada cobre análise estática, testes backend, testes e build frontend e E2E contra a aplicação completa. A definição versionada do workflow deve ser consultada para conhecer os checks da versão em análise.</p>
-<p style="margin: 0 0 16px;">O estado da pipeline deve ser associado ao commit e ao run correspondentes, não inferido de resultados locais.</p>
-<h2 style="font-size: 1.5em; font-weight: 600; margin: 24px 0 16px; line-height: 1.25; color: #1f2328; border-bottom: 1px solid #d1d9e0b3; padding-bottom: 0.3em;">Acessibilidade</h2>
-<p style="margin: 0 0 16px;">A verificação inclui navegação por teclado, foco visível, rótulos, mensagens de erro, apresentação textual dos estados e navegação móvel.</p>
-<p style="margin: 0 0 16px;">As auditorias axe-core cobrem critérios selecionados WCAG A/AA. Uma auditoria sem violações reportadas <strong style="font-weight: 600;">não equivale a conformidade integral ou certificação de acessibilidade</strong>.</p>
-<h2 style="font-size: 1.5em; font-weight: 600; margin: 24px 0 16px; line-height: 1.25; color: #1f2328; border-bottom: 1px solid #d1d9e0b3; padding-bottom: 0.3em;">Limitações</h2>
-<p style="margin: 0 0 16px;">A revisão documentada não identificou vulnerabilidades confirmadas no âmbito analisado. Isso não prova ausência de vulnerabilidades.</p>
-<p style="margin: 0 0 16px;">Não foi realizada certificação de segurança, avaliação integral de produção ou validação exaustiva de todas as combinações de concorrência e autorização.</p>
-<p style="margin: 0 0 16px;">A análise sintática do YAML não substitui validação semântica completa de OpenAPI. Não existe medição p95 com carga de referência e alvo aprovados.</p>
-<p style="margin: 0 0 16px;">Cada nova verificação deve registar versão ou commit, ambiente, comando, resultado esperado, resultado observado e limitações.</p></div>
-<!--EndFragment-->
-</body>
-</html>A Matriz utiliza um **monólito modular**: uma aplicação implantável, organizada por responsabilidades de negócio, com persistência relacional e transações locais.
-
-
-Esta escolha mantém a operação simples sem eliminar as fronteiras entre identidade, projetos e tarefas. Os módulos não têm deploy independente.
-
+A Matriz utiliza um **monólito modular**: uma aplicação implantável, organizada por responsabilidades de negócio, com persistência relacional e transações locais. Os módulos não têm deploy independente.
 
 ## Visão geral
 
-<img width="2166" height="339" alt="image" src="https://github.com/user-attachments/assets/b5e657a4-1a70-4e7c-9053-611193836e51" />
+```mermaid
+flowchart TD
+    Browser["React / TypeScript"] --> Client["api.ts: HTTP /api e CSRF"]
+    Client --> Security["Spring Security: sessão e conta ativa"]
+    Security --> Controllers["Controllers HTTP"]
+    Controllers --> Identity["identity"]
+    Controllers --> Projects["projects"]
+    Controllers --> Tasks["tasks: tarefas, relações, anexos e atividade"]
+    Tasks -->|"acesso e progresso"| Projects
+    Identity --> JDBC["JDBC / transações"]
+    Projects --> JDBC
+    Tasks --> JDBC
+    JDBC --> DB[("PostgreSQL 17")]
+    Flyway["Flyway V1–V4"] --> DB
+```
 
-O diagrama representa componentes lógicos da mesma aplicação, não microserviços.
+O diagrama representa componentes lógicos do mesmo processo, não microserviços. As fronteiras são de código e disciplina, não isolamento de processos.
 
-<img width="2166" height="339" alt="Captura de ecrã 2026-11-12 203851" src="https://github.com/user-attachments/assets/3f0d4623-be25-4e46-9050-b29f41414753" />
-
-
-## Stack e organização
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+## Stack e responsabilidades
 
 | Área | Tecnologia e responsabilidade |
-| --- | --- |
-| Interface | React, TypeScript e Vite; navegação, formulários e apresentação dos dados |
-| Backend | Java 21 e Spring Boot; API, validação e regras de negócio |
-| Identidade | Spring Security; autenticação local, sessão, CSRF, perfil e logout |
-| Persistência | PostgreSQL 17 e JDBC parametrizado |
-| Evolução do esquema | Migrations Flyway |
-| Entrega local | Dockerfile multi-stage e Docker Compose |
+|---|---|
+| Interface | React 19.2, TypeScript e Vite; navegação hash, formulários e apresentação |
+| Backend | Java 21 e Spring Boot 4.0.9 |
+| Identidade | Spring Security; contas locais, scrypt, sessão, CSRF, registo académico, perfil e logout |
+| Persistência | PostgreSQL 17, JDBC parametrizado e Flyway |
+| Entrega | Dockerfile multi-stage, estáticos React no JAR e Docker Compose |
 
+O código está organizado em `frontend` e `backend`. Os pacotes principais do backend são `identity`, `projects`, `tasks` e `common`.
 
+`tasks` reúne serviços de CRUD/atribuições/comentários, relações, anexos e atividade. `projects` controla projetos, participação, gestão e progresso derivado. `common` concentra DTOs, validação, paginação e erros.
 
-O código está organizado em `frontend` e `backend`. No backend, os módulos principais são `identity`, `projects`, `tasks` e `common`.
+No frontend, `api.ts` centraliza sessão, CSRF e erros. O detalhe de tarefa é partilhado entre painel e página; componentes próprios tratam Markdown, templates, relações, anexos e atividade.
 
+## Identidade e autorização
 
-O módulo transversal reúne elementos como DTOs, erros, validação Unicode e paginação.
+O login usa email e palavra-passe de uma conta local ativa, hash scrypt e sessão no servidor. A sessão usa cookie HttpOnly/SameSite Strict, Secure configurável para HTTPS e timeout inativo de 30 minutos. O login renova o identificador da sessão; logout invalida-a.
 
+O **registo público exclusivamente académico** cria conta ativa sem envio ou confirmação de email. `POST /api/auth/register` exige CSRF e recebe `displayName`, `email` e `password`; responde 201 apenas com a mensagem “Conta criada. Inicie sessão.”. Não autentica, não devolve perfil e não cria participações. A confirmação da palavra-passe pertence apenas à UI.
 
-## Autenticação e autorização
+Registo e login têm throttles independentes em memória por instância. O registo conta 5 pedidos por endereço remoto observado em 15 minutos após CSRF válido; excesso devolve 429/Retry-After. Não confia em headers forwarded fornecidos pelo cliente nem garante o IP real atrás de proxy.
 
+O email é normalizado e validado por helpers partilhados entre os fluxos de cada camada. Duplicado no registo devolve 409 explícito, divulgação aceite pelo autor para a demonstração. Não existe recuperação de palavra-passe.
 
-A autenticação utiliza email e palavra-passe de contas locais ativas, com hashes scrypt e sessão no servidor.
+Cada operação protegida verifica acesso no servidor. Recurso alheio e inexistente recebem 404 indistinguível; gestão sem permissão recebe 403. A interface não é um mecanismo de autorização e não armazena credenciais em localStorage.
 
+## Dados e migrations
 
-A sessão usa cookie HttpOnly/SameSite Strict, tem expiração por inatividade e é renovada no login. CSRF protege o login e as restantes escritas. O logout invalida a sessão.
-
-
-A identidade do gestor ou do autor de um comentário é obtida da autenticação no servidor, não de campos fornecidos pelo cliente.
-
-
-A autorização é verificada em cada operação. Recursos alheios e inexistentes recebem uma resposta 404 indistinguível; um participante sem permissão de gestão recebe 403.
-
-
-Não existe registo público nem armazenamento de credenciais em localStorage.
-
-
-## Modelo de dados
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-| Entidade | Função |
-| --- | --- |
-| `app_user` | Conta e identificação do utilizador |
-| `project` | Projeto, gestor e versão |
-| `participation` | Associação entre utilizador e projeto |
-| `task` | Trabalho, estado, prioridade e versão |
-| `task_assignment` | Associação de vários responsáveis a uma tarefa |
+| Tabela | Responsabilidade |
+|---|---|
+| `app_user` | Conta, email, nome, hash e estado ativo |
+| `project` | Projeto, proprietário e versão |
+| `participation` | Participação no projeto |
+| `task` | Tarefa, chave MAT, estado, prioridade, tipo, peso, motivo e versão |
+| `task_assignment` | Vários responsáveis por tarefa |
 | `task_comment` | Comentário, autor e data |
+| `task_link` | Relações RELATED/BLOCKS/DUPLICATES |
+| `task_attachment` | Metadados e bytes dos anexos em BYTEA |
+| `task_activity` | Eventos e valores tipados em JSONB |
 
+Flyway aplica V1–V4. V2 conserva uma etapa histórica de OIDC; V3 suporta o login local atual e é suficiente para o registo. V4 acrescenta as extensões de tarefas, preserva UUIDs/datas/versões e não inventa histórico anterior.
 
+A chave `MAT-n` é global e sequencial, com lacunas permitidas; não substitui o UUID. O progresso é calculado a partir das tarefas, sem segunda fonte persistida nem ponderação por peso.
 
-As chaves estrangeiras e restrições asseguram integridade referencial e unicidade das associações.
-
-
-O progresso é calculado a partir das tarefas, não guardado como uma segunda fonte de verdade. A autoria de um comentário permanece referenciada à conta mesmo após a remoção da participação.
-
-
-O [[modelo de dados](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/database.md)](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/database.md) inclui o diagrama ER e as regras de integridade.
-
+Chaves estrangeiras, restrições, validação e locks complementam-se. O [modelo de dados](https://github.com/Fibigor/matriz/blob/main/docs/database.md) contém o ER e as regras completas.
 
 ## Transações e concorrência
 
+Escritas de tarefas, relações, anexos, comentários e histórico bloqueiam a linha do projeto e revalidam participação/conta ativa após espera. Dados e eventos são gravados na mesma transação.
 
-As escritas são coordenadas por projeto. O bloqueio da linha do projeto permite verificar autorização e executar alterações no mesmo contexto transacional.
+`ProjectService.addMember` tem proteção localizada: autoriza/bloqueia o projeto, revalida o ator e protege a conta-alvo com `FOR SHARE`. Não extrapolar essa garantia para todos os métodos de projetos.
 
+Edições de projeto/tarefa e alterações de atribuição exigem versão atual. Relações explícitas exigem as versões dos dois extremos. Conflitos devolvem 409, sem substituição silenciosa. O lock do projeto serializa verificações do grafo BLOCKS e contagem de anexos.
 
-As edições verificam a versão atual antes de gravar. Uma versão desatualizada produz um conflito em vez de substituir silenciosamente os dados.
+Comentários com ficheiros e lotes de anexos são atómicos. Comentários/anexos não incrementam a versão da tarefa. Eliminações removem dependentes numa transação.
 
+Listagens e agregados usam um retrato consistente. Na interface, refetch externo não substitui a base de um rascunho sujo; erros preservam texto e escritas não são repetidas automaticamente.
 
-As eliminações removem os dependentes atomicamente. As listagens de tarefas e os agregados são obtidos num retrato consistente, mantendo a distinção entre resultados filtrados e progresso global.
+## Entrega e observabilidade
 
+Na entrega Docker, Spring Boot serve os estáticos React e a API na mesma origem. Vite separado com proxy é uma configuração de desenvolvimento.
 
-## API e entrega
+Compose executa app e PostgreSQL, com publicações no host em loopback e volume persistente. O seed é opt-in e não reinicializa dados. Não editar migrations aplicadas nem presumir que recuar a imagem reverte o schema.
 
+Observabilidade é **local e opt-in**, na mesma porta/processo: health/liveness/readiness mínimos e métricas permitidas com sessão. Liveness não testa a DB; readiness usa JDBC. O healthcheck do Compose base verifica `/`, não readiness; existe override próprio.
 
-O contrato está documentado em [[OpenAPI 3.1](https://github.com/Fibigor/matriz-ai-powered/blob/main/openapi.yaml)](https://github.com/Fibigor/matriz-ai-powered/blob/main/openapi.yaml).
+O suporte Render é para demonstração temporária, não produção. Pode reagir a checks através de `checksPass`; publicar código ou acionar fluxos remotos exige autorização específica.
 
+## Decisões e limites
 
-Na entrega Docker, a interface é compilada e incluída no JAR. O backend serve a aplicação e a API na mesma origem. Em desenvolvimento, Vite pode executar separadamente e encaminhar `/api` para o backend.
+Os [ADRs](https://github.com/Fibigor/matriz/blob/main/docs/adr/README.md) documentam as decisões de stack, monólito, identidade local, persistência, demonstração Render e análise estática.
 
+Capacidade BYTEA, crescimento do histórico, backups, retenção, escala e alvo p95 continuam a exigir decisões. Não há purga automática aprovada, certificação de segurança ou prontidão de produção.
 
-O suporte Render destina-se exclusivamente à demonstração temporária, não a uma configuração de produção.
-
-
-## Decisões registadas
-
-
-Os [[Architecture Decision Records](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/adr/README.md)](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/adr/README.md) documentam as decisões aceites sobre:
-
-
-
-- Monólito modular e stack.
-
-- Autenticação local por sessão.
-
-- PostgreSQL, JDBC e Flyway.
-
-- Demonstração temporária no Render.
-
-- Análise estática com Semgrep.
-
-
-
-A documentação completa está em [[Arquitetura](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/architecture.md)](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/architecture.md). As decisões em aberto, incluindo produção, retenção e metas de desempenho, estão nas [[restrições](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/constraints.md)](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/constraints.md).
-
-
-
-# Qualidade e verificação
-
-
-A qualidade da Matriz é avaliada através de testes automatizados, análise estática, revisão e verificação dos fluxos da interface.
-
-
-É importante distinguir **critérios de aceitação**, **procedimentos de teste** e **resultados efetivamente observados**. A existência de um teste ou workflow não prova que a versão atual tenha passado.
-
-
-## Estratégia de testes
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-| Nível | Objetivo |
-| --- | --- |
-| Unitário | Verificar regras isoladas, incluindo limites de texto e limitação de tentativas de login |
-| Integração backend | Exercitar API, autenticação, autorização e persistência com PostgreSQL real via Testcontainers |
-| Componentes frontend | Verificar formulários, estados da interface, navegação e atualização dos dados |
-| End-to-end | Percorrer fluxos completos com Playwright |
-| Acessibilidade | Executar auditorias axe-core e verificar navegação por teclado |
-| Análise estática | Procurar problemas com regras Semgrep para Java e TypeScript |
-
-
-
-Os critérios são rastreáveis aos requisitos e às User Stories. O [[plano de testes](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/test-plan.md)](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/test-plan.md) descreve os cenários.
-
-
-## Executar as verificações
-
-
-### Backend
-
-
-Na raiz do repositório, com Docker disponível:
-
-
-PowerShell
-
-
-
-
-
-
-```
-mvn -f backend\pom.xml test '-Dapi.version=1.44'
-
-```
-
-
-
-
-
-Os testes utilizam PostgreSQL isolado através de Testcontainers. O parâmetro `api.version` está documentado para compatibilidade com o ambiente Docker Desktop usado no projeto.
-
-
-### Frontend
-
-
-Na pasta `frontend`, com as dependências instaladas:
-
-
-PowerShell
-
-
-
-
-
-
-```
-npm test
-npm run build
-
-```
-
-
-
-
-
-O build inclui a verificação TypeScript e a compilação da interface.
-
-
-### End-to-end
-
-
-Os E2E requerem a aplicação e o seed local disponíveis, além do navegador Playwright instalado.
-
-
-Para testar a aplicação completa em Docker Compose:
-
-
-PowerShell
-
-
-
-
-
-
-```
-Set-Location frontend
-$env:PLAYWRIGHT_BASE_URL='http://localhost:8080'
-npm run test:e2e
-
-```
-
-
-
-
-
-Os testes criam e eliminam os seus próprios projetos de ensaio. Não devem ser executados contra dados reais ou ambientes sem autorização.
-
-
-As instruções completas estão no [[README](https://github.com/Fibigor/matriz-ai-powered/blob/main/README.md)](https://github.com/Fibigor/matriz-ai-powered/blob/main/README.md).
-
-
-## Evidência documentada
-
-
-O registo da ficha 04, de **5 de novembro de 2026**, apresenta:
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-| Verificação | Resultado registado |
-| --- | --- |
-| Testes Java | 12 testes passaram |
-| Componentes frontend | 13 testes passaram |
-| Build frontend | TypeScript e Vite concluíram |
-| E2E | 5 de 5 testes passaram |
-| Semgrep | 135 regras em 29 ficheiros, sem findings |
-| GitHub Actions | Todos os jobs passaram no run associado ao commit `71d9fd7` |
-
-
-
-Estes resultados pertencem à execução documentada. **Não validam automaticamente alterações posteriores.**
-
-
-O relatório e o respetivo run estão em [[Revisão de qualidade e segurança](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/quality-security-review.md)](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/quality-security-review.md). Os ensaios anteriores, incluindo a migração de autenticação e a revisão visual, estão em [[Verificação](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/verification.md)](https://github.com/Fibigor/matriz-ai-powered/blob/main/docs/verification.md).
-
-
-## Integração contínua
-
-
-O workflow do projeto é acionado em pushes, pull requests para `main` e manualmente.
-
-
-A evidência documentada cobre análise estática, testes backend, testes e build frontend e E2E contra a aplicação completa. A definição versionada do workflow deve ser consultada para conhecer os checks da versão em análise.
-
-
-O estado da pipeline deve ser associado ao commit e ao run correspondentes, não inferido de resultados locais.
-
-
-## Acessibilidade
-
-
-A verificação inclui navegação por teclado, foco visível, rótulos, mensagens de erro, apresentação textual dos estados e navegação móvel.
-
-
-As auditorias axe-core cobrem critérios selecionados WCAG A/AA. Uma auditoria sem violações reportadas **não equivale a conformidade integral ou certificação de acessibilidade**.
-
-
-## Limitações
-
-
-A revisão documentada não identificou vulnerabilidades confirmadas no âmbito analisado. Isso não prova ausência de vulnerabilidades.
-
-
-Não foi realizada certificação de segurança, avaliação integral de produção ou validação exaustiva de todas as combinações de concorrência e autorização.
-
-
-A análise sintática do YAML não substitui validação semântica completa de OpenAPI. Não existe medição p95 com carga de referência e alvo aprovados.
-
-
-Cada nova verificação deve registar versão ou commit, ambiente, comando, resultado esperado, resultado observado e limitações.
+Fontes: [arquitetura canónica](https://github.com/Fibigor/matriz/blob/main/docs/architecture.md), [OpenAPI](https://github.com/Fibigor/matriz/blob/main/openapi.yaml), [desenvolvimento](https://github.com/Fibigor/matriz/blob/main/docs/development.md) e [restrições](https://github.com/Fibigor/matriz/blob/main/docs/constraints.md). Resultados observados pertencem a [Qualidade e verificação](https://github.com/Fibigor/matriz/wiki/Qualidade-e-verifica%C3%A7%C3%A3o).
