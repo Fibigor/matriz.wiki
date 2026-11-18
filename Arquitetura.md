@@ -1,5 +1,3 @@
-# Arquitetura
-
 A Matriz utiliza um **monólito modular**: uma aplicação implantável, organizada por responsabilidades de negócio, com persistência relacional e transações locais. Os módulos não têm deploy independente.
 
 ## Visão geral
