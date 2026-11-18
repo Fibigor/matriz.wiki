@@ -1,5 +1,3 @@
-# Qualidade e verificação
-
 A qualidade da Matriz é avaliada através de testes automatizados, análise estática, revisão e verificação dos fluxos da interface.
 
 É necessário distinguir **critérios de aceitação**, **procedimentos** e **resultados observados**. A existência de um teste ou workflow não prova que a versão atual tenha passado.
