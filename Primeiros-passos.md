@@ -1,5 +1,3 @@
-# Primeiros passos
-
 Esta página explica como experimentar a Matriz e executar a aplicação localmente, preservando a configuração e os dados existentes.
 
 ## Experimentar a demonstração
